@@ -6,90 +6,58 @@
 <title>여기서 타세요 · 빠른환승</title>
 <style>
   :root{
-    --bg:#ECEFF3;
-    --surface:#FFFFFF;
-    --ink:#15181D;
-    --muted:#6B7480;
-    --line:#E2E6EC;
-    --soft:#F4F6F9;
-    --l1:#0052A4;
-    --l2:#00A84D;
-    --l3:#EF7C1C;
-    --l6:#7C9BB6;
+    --bg:#ECEFF3; --surface:#FFFFFF; --ink:#15181D; --muted:#6B7480;
+    --line:#E2E6EC; --soft:#F4F6F9;
+    --l1:#0052A4; --l2:#00A84D; --l3:#EF7C1C; --l6:#7C9BB6;
     --radius:18px;
     --shadow:0 1px 2px rgba(20,25,35,.04), 0 8px 24px rgba(20,25,35,.06);
     --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{
-    font-family:var(--font);
-    background:var(--bg);
-    color:var(--ink);
-    line-height:1.5;
+  *{box-sizing:border-box} html,body{margin:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;
     -webkit-font-smoothing:antialiased;
-    padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 32px);
-  }
+    padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 32px);}
   .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 
-  /* ---- header ---- */
   .legend{display:flex;gap:5px;padding:18px 0 4px}
-  .legend span{
-    flex:1;height:5px;border-radius:99px;opacity:.9;
-  }
+  .legend span{flex:1;height:5px;border-radius:99px;opacity:.9}
   .legend .s1{background:var(--l1)} .legend .s2{background:var(--l2)}
   .legend .s3{background:var(--l3)} .legend .s6{background:var(--l6)}
   header h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:14px 0 2px}
   header p{margin:0 0 4px;color:var(--muted);font-size:14px}
 
-  .notice{
-    margin:14px 0 0;padding:10px 12px;border-radius:12px;
-    background:#FFF6E8;border:1px solid #F4DEB4;color:#7A5A12;
-    font-size:12.5px;display:flex;gap:8px;align-items:flex-start;
-  }
+  .notice{margin:14px 0 0;padding:10px 12px;border-radius:12px;
+    background:#EAF2FB;border:1px solid #C5DBF2;color:#274C72;
+    font-size:12.5px;display:flex;gap:8px;align-items:flex-start}
   .notice b{font-weight:700}
 
-  /* ---- steps ---- */
-  .card{
-    background:var(--surface);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:16px;margin-top:14px;
-  }
-  .step{margin-bottom:18px}
-  .step:last-child{margin-bottom:0}
+  .card{background:var(--surface);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;margin-top:14px}
+  .step{margin-bottom:18px} .step:last-child{margin-bottom:0}
   .step.hidden{display:none}
-  .step .lab{
-    display:flex;align-items:center;gap:8px;
-    font-size:12px;font-weight:700;color:var(--muted);
-    letter-spacing:.04em;margin-bottom:9px;
-  }
-  .step .lab .num{
-    width:18px;height:18px;border-radius:50%;flex:none;
-    background:var(--soft);color:var(--muted);
-    font-size:11px;display:grid;place-items:center;font-weight:800;
-  }
+  .step .lab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+    color:var(--muted);letter-spacing:.04em;margin-bottom:9px}
+  .step .lab .num{width:18px;height:18px;border-radius:50%;flex:none;background:var(--soft);
+    color:var(--muted);font-size:11px;display:grid;place-items:center;font-weight:800}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{
-    appearance:none;border:1.5px solid var(--line);background:#fff;
-    color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;
-    padding:10px 14px;border-radius:12px;cursor:pointer;
-    transition:transform .08s ease, border-color .12s ease, background .12s ease;
-  }
-  .chip:hover{border-color:#C7CEd8}
-  .chip:active{transform:scale(.97)}
+  .chip{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    font-family:inherit;font-size:15px;font-weight:600;padding:10px 14px;border-radius:12px;
+    cursor:pointer;transition:transform .08s ease,border-color .12s ease,background .12s ease}
+  .chip:hover{border-color:#C7CED8} .chip:active{transform:scale(.97)}
   .chip:focus-visible{outline:3px solid #1565d8;outline-offset:2px}
-  .chip[aria-pressed="true"]{
-    border-color:var(--c,#15181D);background:var(--c,#15181D);color:#fff;
-  }
-  .chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;
-    margin-right:7px;vertical-align:1px;background:var(--c,#999)}
+  .chip[aria-pressed="true"]{border-color:var(--c,#15181D);background:var(--c,#15181D);color:#fff}
+  .chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;
+    vertical-align:1px;background:var(--c,#999)}
   .chip[aria-pressed="true"] .dot{background:#fff}
-  .chip.station{font-weight:600}
+  .chip .soon{font-size:11px;font-weight:600;color:#A9B0BB;margin-left:6px}
+  .chip[aria-pressed="true"] .soon{color:rgba(255,255,255,.7)}
 
-  /* ---- result ---- */
+  .msg{font-size:13.5px;color:var(--muted);background:var(--soft);
+    border:1px dashed var(--line);border-radius:12px;padding:14px;line-height:1.55}
+
   #result.hidden{display:none}
   #result{margin-top:14px;border-radius:var(--radius);overflow:hidden;
-    box-shadow:var(--shadow);background:#fff;
-    animation:rise .28s cubic-bezier(.2,.7,.3,1)}
+    box-shadow:var(--shadow);background:#fff;animation:rise .28s cubic-bezier(.2,.7,.3,1)}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){#result{animation:none}}
   .r-band{padding:13px 18px;color:#fff;font-size:14.5px;font-weight:700;
@@ -97,57 +65,50 @@
   .r-band .arw{opacity:.8;font-weight:600}
   .r-body{padding:20px 18px 18px}
   .r-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-  .r-num{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:.9}
+  .r-num{font-weight:800;letter-spacing:-.03em;line-height:.9}
   .r-sub{font-size:15px;color:var(--muted);font-weight:600}
   .r-sub b{color:var(--ink)}
   .r-why{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+  .r-multi{margin:10px 0 0;font-size:12.5px;color:var(--muted);background:var(--soft);
+    border-radius:9px;padding:7px 10px}
 
-  /* platform strip (signature) */
   .platform{margin-top:18px}
   .p-dir{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:7px;
     display:flex;justify-content:flex-end;letter-spacing:.03em}
   .train{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-  .carbox{flex:none;width:48px}
-  .car{height:34px;border:1.5px solid var(--line);border-radius:7px;
-    background:var(--soft);display:flex;align-items:center;justify-content:space-around;
-    padding:0 4px}
+  .carbox{flex:none;width:46px}
+  .car{height:34px;border:1.5px solid var(--line);border-radius:7px;background:var(--soft);
+    display:flex;align-items:center;justify-content:space-around;padding:0 4px}
   .car .door{width:4px;height:10px;border-radius:2px;background:#D2D8E0}
-  .car.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+  .car.on{border-color:var(--c)}
   .car.on .door.hit{background:var(--c);height:15px}
   .cn{text-align:center;font-size:10.5px;color:var(--muted);margin-top:4px;font-weight:600}
   .carbox.on .cn{color:var(--c);font-weight:800}
 
   .r-actions{margin-top:18px;display:flex;gap:8px}
-  .btn{flex:1;appearance:none;border:1.5px solid var(--line);background:#fff;
-    font-family:inherit;font-size:14.5px;font-weight:700;color:var(--ink);
-    padding:12px;border-radius:12px;cursor:pointer;display:flex;
-    align-items:center;justify-content:center;gap:7px}
-  .btn:active{transform:scale(.98)}
-  .btn:focus-visible{outline:3px solid #1565d8;outline-offset:2px}
+  .btn{flex:1;appearance:none;border:1.5px solid var(--line);background:#fff;font-family:inherit;
+    font-size:14.5px;font-weight:700;color:var(--ink);padding:12px;border-radius:12px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:7px}
+  .btn:active{transform:scale(.98)} .btn:focus-visible{outline:3px solid #1565d8;outline-offset:2px}
   .btn.saved{background:#FFF3D6;border-color:#F0D38A;color:#8A6400}
 
-  /* ---- favorites ---- */
   .fav-wrap{margin-top:26px}
-  .fav-wrap h2{font-size:14px;font-weight:800;margin:0 0 10px;
-    display:flex;align-items:center;gap:7px;color:var(--ink)}
+  .fav-wrap h2{font-size:14px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:7px}
   .fav-wrap h2 .cnt{font-size:12px;color:var(--muted);font-weight:600}
   .fav-empty{font-size:13.5px;color:var(--muted);background:var(--surface);
     border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
-  .fav{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);
-    padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer}
-  .fav:active{transform:scale(.995)}
+  .fav{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:13px 14px;
+    margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer}
   .fav .swatch{width:6px;align-self:stretch;border-radius:99px;flex:none}
   .fav .ftxt{flex:1;min-width:0}
-  .fav .froute{font-size:14.5px;font-weight:700;white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis}
+  .fav .froute{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fav .fmeta{font-size:12px;color:var(--muted);margin-top:1px}
-  .fav .fpos{font-size:22px;font-weight:800;letter-spacing:-.02em;flex:none}
-  .fav .del{flex:none;border:none;background:none;color:var(--muted);
-    font-size:20px;cursor:pointer;padding:4px 6px;border-radius:8px;line-height:1}
+  .fav .fpos{font-size:20px;font-weight:800;letter-spacing:-.02em;flex:none;white-space:nowrap}
+  .fav .del{flex:none;border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer;
+    padding:4px 6px;border-radius:8px;line-height:1}
   .fav .del:hover{background:var(--soft);color:#C0392B}
 
-  footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--muted)}
-  footer a{color:var(--muted)}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.6}
 </style>
 </head>
 <body>
@@ -159,8 +120,8 @@
   </header>
 
   <div class="notice">
-    <span>⚠️</span>
-    <span><b>표시되는 칸·문 번호는 예시입니다.</b> 화면 흐름을 보여주기 위한 임시 값으로, 실제 위치와 다릅니다. 국토교통부 ‘철도역 빠른 환승 정보’ 데이터를 연결하면 실제 값으로 바뀝니다.</span>
+    <span>🚇</span>
+    <span><b>1·2·3·6호선 출발 환승 위치를 알려드려요.</b> 역 공사 등으로 위치가 바뀔 수 있으니 참고해 주세요. 역 공사 등으로 위치가 바뀔 수 있으니 참고해 주세요.</span>
   </div>
 
   <div class="card">
@@ -168,20 +129,17 @@
       <div class="lab"><span class="num">1</span>지금 타는 노선</div>
       <div class="chips" id="line-chips"></div>
     </div>
-
-    <div class="step hidden" id="step-dir">
-      <div class="lab"><span class="num">2</span>진행 방향</div>
-      <div class="chips" id="dir-chips"></div>
-    </div>
-
     <div class="step hidden" id="step-station">
-      <div class="lab"><span class="num">3</span>어디서 갈아타요?</div>
-      <div class="chips" id="station-chips"></div>
+      <div class="lab"><span class="num">2</span>어디서 갈아타요?</div>
+      <div id="station-area"></div>
     </div>
-
     <div class="step hidden" id="step-to">
-      <div class="lab"><span class="num">4</span>갈아탈 노선</div>
+      <div class="lab"><span class="num">3</span>갈아탈 노선</div>
       <div class="chips" id="to-chips"></div>
+    </div>
+    <div class="step hidden" id="step-dir">
+      <div class="lab"><span class="num">4</span>진행 방향</div>
+      <div class="chips" id="dir-chips"></div>
     </div>
   </div>
 
@@ -193,203 +151,259 @@
   </div>
 
   <footer>
-    기초 데이터: 서울교통공사 1·2·3·6호선 · 칸·문 위치: 국토교통부 빠른환승 정보(연결 예정)
+    데이터 기준: 2024.12 · 위치는 바뀔 수 있어요
   </footer>
 </div>
 
 <script>
-/* ============================================================
-   기초 데이터 (1·2·3·6호선)
-   ============================================================ */
+/* ===== 노선 기본 정보 (cars = 편성 칸 수) ===== */
 const LINES = {
-  "1": { name:"1호선", color:"var(--l1)", hex:"#0052A4", cars:10, directions:["청량리 방면","인천·신창 방면"] },
-  "2": { name:"2호선", color:"var(--l2)", hex:"#00A84D", cars:10, directions:["내선순환","외선순환"] },
-  "3": { name:"3호선", color:"var(--l3)", hex:"#EF7C1C", cars:10, directions:["대화 방면","오금 방면"] },
-  "6": { name:"6호선", color:"var(--l6)", hex:"#7C9BB6", cars:8,  directions:["신내 방면","응암 방면"] },
-};
-// 환승역 → 우리 범위에서 닿는 노선들
-const TRANSFERS = {
-  "시청":["1","2"], "신설동":["1","2"], "신도림":["1","2"],
-  "종로3가":["1","3"], "동묘앞":["1","6"], "석계":["1","6"],
-  "을지로3가":["2","3"], "교대":["2","3"],
-  "신당":["2","6"], "합정":["2","6"],
-  "약수":["3","6"], "불광":["3","6"], "연신내":["3","6"],
+  "1":{name:"1호선",hex:"#0052A4",cars:10},
+  "2":{name:"2호선",hex:"#00A84D",cars:10},
+  "3":{name:"3호선",hex:"#EF7C1C",cars:10},
+  "6":{name:"6호선",hex:"#7C9BB6",cars:8},
 };
 
-/* ============================================================
-   ★ 실제 데이터 연결 지점
-   지금은 (노선·역·방향·갈아탈노선)로 예시 칸·문을 만들어 보여줍니다.
-   국토교통부 빠른환승 데이터를 연결할 때, 아래 lookupPosition()만
-   실제 표에서 찾아 반환하도록 바꾸면 됩니다.
-   ============================================================ */
-function lookupPosition(line, station, dir, toLine){
-  // TODO: 실제 데이터 매칭으로 교체
-  const key = line + station + dir + toLine;
-  let h = 0;
-  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const cars = LINES[line].cars;            // 갈아타기 전 노선 기준 칸 수
-  const car  = (h % cars) + 1;
-  const door = (Math.floor(h / cars) % 4) + 1;
-  return { car, door, sample:true };
-}
-
-/* ============================================================
-   저장소 (localStorage, 없으면 메모리로 안전 대체)
-   → GitHub Pages에서는 정상 저장됩니다.
-   ============================================================ */
-const mem = {};
-const store = {
-  get(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return mem[k]??null; } },
-  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ mem[k]=v; } }
+/* ===== 실제 빠른환승 데이터 =====
+   출처: namu.wiki 〈수도권 전철 환승 정보〉 (2024-12-28 기준)
+   구조: FAST[현재노선][환승역] = [ { to:갈아탈노선, dirs:[ {label, p:[[칸,문],...]} ] } ]
+   p 가 여러 개면 빠른환승 위치가 여러 곳이라는 뜻.
+   ※ 2·3호선 출발 데이터는 각 노선 페이지에서 추가 예정 ===== */
+const FAST = {
+  "1":{
+    "시청":[{to:"2",dirs:[
+      {label:"1호선 광운대·연천 방면",p:[[10,4]]},
+      {label:"1호선 인천·신창 방면",p:[[1,1]]}]}],
+    "신설동":[{to:"2",dirs:[
+      {label:"1호선 광운대·연천 방면",p:[[9,4]]},
+      {label:"1호선 인천·신창 방면",p:[[2,1]]}]}],
+    "신도림":[{to:"2",dirs:[
+      {label:"1호선 광운대·연천 방면",p:[[5,1]]},
+      {label:"1호선 인천·신창 방면",p:[[2,3],[6,2]]}]}],
+    "종로3가":[{to:"3",dirs:[
+      {label:"1호선 광운대·연천 방면",p:[[6,1]]},
+      {label:"1호선 인천·신창 방면",p:[[6,2]]}]}],
+    "동묘앞":[{to:"6",dirs:[
+      {label:"1호선 광운대·연천 방면",p:[[9,2]]},
+      {label:"1호선 인천·신창 방면",p:[[2,3]]}]}],
+    "석계":[{to:"6",dirs:[
+      {label:"1호선 광운대·연천 방면",p:[[10,4]]},
+      {label:"1호선 인천·신창 방면",p:[[1,1]]}]}],
+  },
+  "2":{
+    "시청":[{to:"1",dirs:[
+      {label:"2호선 내선순환",p:[[1,1]]},
+      {label:"2호선 외선순환",p:[[10,4]]}]}],
+    "을지로3가":[{to:"3",dirs:[
+      {label:"2호선 내선순환",p:[[1,1]]},
+      {label:"2호선 외선순환",p:[[10,4]]}]}],
+    "교대":[{to:"3",dirs:[
+      {label:"2호선 내선순환",p:[[1,1]]},
+      {label:"2호선 외선순환",p:[[10,4]]}]}],
+    "신당":[{to:"6",dirs:[
+      {label:"2호선 내선순환",p:[[10,4]]},
+      {label:"2호선 외선순환",p:[[1,1]]}]}],
+    "신도림":[{to:"1",dirs:[
+      {label:"2호선 내선순환",p:[[2,3]]},
+      {label:"2호선 외선순환",p:[[7,3]]}]}],
+    "합정":[{to:"6",dirs:[
+      {label:"2호선 내선순환",p:[[9,2]]},
+      {label:"2호선 외선순환",p:[[2,2]]}]}],
+    "신설동":[{to:"1",dirs:[
+      {label:"2호선 성수지선",p:[[1,1]]}]}],
+  },
+  "3":{
+    "연신내":[{to:"6",dirs:[
+      {label:"3호선 대화 방면",p:[[5,1]]},
+      {label:"3호선 오금 방면",p:[[6,3]]}]}],
+    "불광":[{to:"6",dirs:[
+      {label:"3호선 대화 방면",p:[[1,1]]},
+      {label:"3호선 오금 방면",p:[[10,4]]}]}],
+    "종로3가":[{to:"1",dirs:[
+      {label:"대화 방면 → 1호선 광운대·연천 방면",p:[[9,2]]},
+      {label:"대화 방면 → 1호선 인천·신창 방면",p:[[10,4]]},
+      {label:"오금 방면 → 1호선 광운대·연천 방면",p:[[2,3]]},
+      {label:"오금 방면 → 1호선 인천·신창 방면",p:[[1,1]]}]}],
+    "을지로3가":[{to:"2",dirs:[
+      {label:"대화 방면 → 2호선 내선순환",p:[[7,1]]},
+      {label:"대화 방면 → 2호선 외선순환",p:[[2,2]]},
+      {label:"오금 방면 → 2호선 내선순환",p:[[4,4]]},
+      {label:"오금 방면 → 2호선 외선순환",p:[[9,3]]}]}],
+    "약수":[{to:"6",dirs:[
+      {label:"3호선 대화 방면",p:[[4,3]]},
+      {label:"3호선 오금 방면",p:[[7,1]]}]}],
+    "교대":[{to:"2",dirs:[
+      {label:"대화 방면 → 2호선 내선순환",p:[[3,3]]},
+      {label:"대화 방면 → 2호선 외선순환",p:[[7,4]]},
+      {label:"오금 방면 → 2호선 내선순환",p:[[8,2]]},
+      {label:"오금 방면 → 2호선 외선순환",p:[[4,1]]}]}],
+  },
+  "6":{
+    "불광":[{to:"3",dirs:[
+      {label:"3호선 대화 방면",p:[[2,3]]},
+      {label:"3호선 오금 방면",p:[[7,2]]}]}],
+    "연신내":[{to:"3",dirs:[{label:"방향 상관없음",p:[[6,2]]}]}],
+    "합정":[{to:"2",dirs:[
+      {label:"6호선 신내 방면",p:[[6,2]]},
+      {label:"6호선 응암 방면",p:[[3,2]]}]}],
+    "약수":[{to:"3",dirs:[
+      {label:"6호선 신내 방면",p:[[1,1]]},
+      {label:"6호선 응암 방면",p:[[8,4]]}]}],
+    "신당":[{to:"2",dirs:[
+      {label:"6호선 신내 방면",p:[[8,4]]},
+      {label:"6호선 응암 방면",p:[[1,1]]}]}],
+    "동묘앞":[{to:"1",dirs:[
+      {label:"6호선 신내 방면",p:[[2,2]]},
+      {label:"6호선 응암 방면",p:[[7,3]]}]}],
+    "석계":[{to:"1",dirs:[
+      {label:"6호선 신내 방면",p:[[5,2]]},
+      {label:"6호선 응암 방면",p:[[4,3]]}]}],
+  }
 };
 
-/* ============================================================
-   상태 & 렌더
-   ============================================================ */
-const state = { line:null, dir:null, station:null, to:null };
-let favorites = store.get("ydt_favs") || [];
+/* ===== 저장소 (localStorage, 없으면 메모리) ===== */
+const mem={};
+const store={
+  get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return mem[k]??null;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){mem[k]=v;}}
+};
 
-const $ = s => document.querySelector(s);
+const state={line:null,station:null,to:null,dir:null};
+let favorites=store.get("ydt_favs")||[];
+const $=s=>document.querySelector(s);
 
-function stationsForLine(line){
-  return Object.keys(TRANSFERS).filter(st => TRANSFERS[st].includes(line));
-}
+function posStr(p){return p.map(x=>x[0]+"-"+x[1]).join(" 또는 ");}
+function getBlock(){return (FAST[state.line]?.[state.station]||[]).find(b=>b.to===state.to);}
 
-function chip(label, {pressed, color, dot, cls}={}){
-  const b = document.createElement("button");
-  b.className = "chip" + (cls?(" "+cls):"");
-  b.type = "button";
-  b.setAttribute("aria-pressed", pressed ? "true":"false");
-  if(color) b.style.setProperty("--c", color);
-  b.innerHTML = (dot?'<span class="dot"></span>':'') + label;
+function chip(label,{pressed,color,dot,soon}={}){
+  const b=document.createElement("button");
+  b.className="chip";b.type="button";
+  b.setAttribute("aria-pressed",pressed?"true":"false");
+  if(color)b.style.setProperty("--c",color);
+  b.innerHTML=(dot?'<span class="dot"></span>':'')+label+(soon?'<span class="soon">준비중</span>':'');
   return b;
 }
 
 function renderLines(){
-  const box = $("#line-chips"); box.innerHTML="";
+  const box=$("#line-chips");box.innerHTML="";
   Object.keys(LINES).forEach(k=>{
-    const c = chip(LINES[k].name, {pressed:state.line===k, color:LINES[k].color, dot:true});
-    c.onclick=()=>{ state.line=k; state.dir=null; state.station=null; state.to=null; renderAll(); };
-    box.appendChild(c);
-  });
-}
-
-function renderDir(){
-  const step=$("#step-dir"), box=$("#dir-chips");
-  if(!state.line){ step.classList.add("hidden"); return; }
-  step.classList.remove("hidden"); box.innerHTML="";
-  LINES[state.line].directions.forEach(d=>{
-    const c=chip(d,{pressed:state.dir===d, color:LINES[state.line].color});
-    c.onclick=()=>{ state.dir=d; renderResult(); };
+    const has=!!FAST[k];
+    const c=chip(LINES[k].name,{pressed:state.line===k,color:LINES[k].hex,dot:true,soon:!has});
+    c.onclick=()=>{state.line=k;state.station=null;state.to=null;state.dir=null;renderAll();};
     box.appendChild(c);
   });
 }
 
 function renderStation(){
-  const step=$("#step-station"), box=$("#station-chips");
-  if(!state.line){ step.classList.add("hidden"); return; }
-  step.classList.remove("hidden"); box.innerHTML="";
-  stationsForLine(state.line).forEach(st=>{
-    const c=chip(st,{pressed:state.station===st, color:LINES[state.line].color, cls:"station"});
-    c.onclick=()=>{ state.station=st; state.to=null; renderTo(); renderResult(); };
-    box.appendChild(c);
+  const step=$("#step-station"),area=$("#station-area");
+  if(!state.line){step.classList.add("hidden");return;}
+  step.classList.remove("hidden");area.innerHTML="";
+  if(!FAST[state.line]){
+    area.innerHTML='<div class="msg">'+LINES[state.line].name+' 출발 데이터는 준비 중이에요.<br>지금은 <b>1·3·6호선 출발 환승</b>에 실제 데이터가 들어 있어요.</div>';
+    return;
+  }
+  const chips=document.createElement("div");chips.className="chips";
+  Object.keys(FAST[state.line]).forEach(st=>{
+    const c=chip(st,{pressed:state.station===st,color:LINES[state.line].hex});
+    c.onclick=()=>{state.station=st;state.to=null;state.dir=null;renderTo();renderDir();renderResult();};
+    chips.appendChild(c);
   });
+  area.appendChild(chips);
 }
 
 function renderTo(){
-  const step=$("#step-to"), box=$("#to-chips");
-  if(!state.station){ step.classList.add("hidden"); return; }
-  step.classList.remove("hidden"); box.innerHTML="";
-  TRANSFERS[state.station].filter(l=>l!==state.line).forEach(l=>{
-    const c=chip(LINES[l].name,{pressed:state.to===l, color:LINES[l].color, dot:true});
-    c.onclick=()=>{ state.to=l; renderResult(); };
+  const step=$("#step-to"),box=$("#to-chips");
+  if(!state.station||!FAST[state.line]){step.classList.add("hidden");return;}
+  step.classList.remove("hidden");box.innerHTML="";
+  FAST[state.line][state.station].forEach(b=>{
+    const c=chip(LINES[b.to].name,{pressed:state.to===b.to,color:LINES[b.to].hex,dot:true});
+    c.onclick=()=>{state.to=b.to;state.dir=(b.dirs.length===1)?b.dirs[0]:null;renderDir();renderResult();};
     box.appendChild(c);
   });
 }
 
-function trainStrip(line, hitCar, hitDoor){
-  const cars=LINES[line].cars, hex=LINES[state.to].hex;
-  let html='<div class="platform"><div class="p-dir">진행 방향 →</div><div class="train">';
+function renderDir(){
+  const step=$("#step-dir"),box=$("#dir-chips");
+  const block=getBlock();
+  if(!block){step.classList.add("hidden");return;}
+  step.classList.remove("hidden");box.innerHTML="";
+  block.dirs.forEach(d=>{
+    const c=chip(d.label,{pressed:state.dir&&state.dir.label===d.label,color:LINES[state.line].hex});
+    c.onclick=()=>{state.dir=d;renderResult();};
+    box.appendChild(c);
+  });
+}
+
+function trainStrip(line,positions){
+  const cars=LINES[line].cars,hex=LINES[state.to].hex;
+  let h='<div class="platform"><div class="p-dir">진행 방향 →</div><div class="train">';
   for(let i=1;i<=cars;i++){
-    const on = i===hitCar;
-    let doors='';
-    for(let d=1;d<=4;d++) doors+=`<span class="door ${on&&d===hitDoor?'hit':''}"></span>`;
-    html+=`<div class="carbox ${on?'on':''}" style="--c:${hex}">
-      <div class="car ${on?'on':''}" style="--c:${hex}">${doors}</div>
-      <div class="cn">${i}</div></div>`;
+    const on=positions.some(p=>p[0]===i);let doors="";
+    for(let d=1;d<=4;d++){const hit=positions.some(p=>p[0]===i&&p[1]===d);
+      doors+='<span class="door '+(hit?'hit':'')+'"></span>';}
+    h+='<div class="carbox '+(on?'on':'')+'" style="--c:'+hex+'"><div class="car '+(on?'on':'')+'" style="--c:'+hex+'">'+doors+'</div><div class="cn">'+i+'</div></div>';
   }
-  html+='</div></div>';
-  return html;
+  return h+'</div></div>';
 }
 
 function renderResult(){
-  const el=$("#result");
-  const {line,dir,station,to}=state;
-  if(!(line&&dir&&station&&to)){ el.classList.add("hidden"); el.innerHTML=""; return; }
-  const {car,door}=lookupPosition(line,station,dir,to);
-  const hex=LINES[to].hex;
-  const saved = isFav(line,dir,station,to);
+  const el=$("#result");const{line,station,to,dir}=state;
+  if(!(line&&station&&to&&dir)){el.classList.add("hidden");el.innerHTML="";return;}
+  const hex=LINES[to].hex;const saved=isFav();
+  const multi=dir.p.length>1;
+  const numSize=multi?"38px":"64px";
+  const subTxt=dir.p.map(x=>x[0]+"번째 칸 · "+x[1]+"번 문").join(",  ");
   el.classList.remove("hidden");
-  el.innerHTML=`
-    <div class="r-band" style="background:${hex}">
-      ${LINES[line].name} ${station} <span class="arw">→</span> ${LINES[to].name} 환승
-    </div>
-    <div class="r-body">
-      <div class="r-big">
-        <div class="r-num" style="color:${hex}">${car}-${door}</div>
-        <div class="r-sub"><b>${car}</b>번째 칸 · <b>${door}</b>번 문</div>
-      </div>
-      <p class="r-why">이 칸에서 내리면 ${LINES[to].name} 환승 통로가 가장 가깝습니다. (${dir})</p>
-      ${trainStrip(line,car,door)}
-      <div class="r-actions">
-        <button class="btn ${saved?'saved':''}" id="fav-btn">${saved?'★ 저장됨':'☆ 이 환승 저장'}</button>
-      </div>
-    </div>`;
-  $("#fav-btn").onclick=()=>toggleFav({line,dir,station,to,car,door});
+  el.innerHTML=
+    '<div class="r-band" style="background:'+hex+'">'+LINES[line].name+' '+station+' <span class="arw">→</span> '+LINES[to].name+' 환승</div>'+
+    '<div class="r-body"><div class="r-big">'+
+      '<div class="r-num" style="color:'+hex+';font-size:'+numSize+'">'+posStr(dir.p)+'</div>'+
+      '<div class="r-sub">'+subTxt+'</div></div>'+
+    (multi?'<div class="r-multi">두 위치 모두 빠른 환승이에요. 가까운 칸에 타세요.</div>':'')+
+    '<p class="r-why">'+dir.label+' 기준, 이 위치에서 내리면 '+LINES[to].name+' 환승 통로가 가장 가깝습니다.</p>'+
+    trainStrip(line,dir.p)+
+    '<div class="r-actions"><button class="btn '+(saved?'saved':'')+'" id="fav-btn">'+(saved?'★ 저장됨':'☆ 이 환승 저장')+'</button></div></div>';
+  $("#fav-btn").onclick=toggleFav;
 }
 
-function renderAll(){ renderLines(); renderDir(); renderStation(); renderTo(); renderResult(); }
+function renderAll(){renderLines();renderStation();renderTo();renderDir();renderResult();}
 
-/* ---- favorites ---- */
-function favKey(f){ return [f.line,f.dir,f.station,f.to].join("|"); }
-function isFav(line,dir,station,to){ const k=[line,dir,station,to].join("|"); return favorites.some(f=>favKey(f)===k); }
-function toggleFav(f){
-  const k=favKey(f);
-  const i=favorites.findIndex(x=>favKey(x)===k);
-  if(i>=0) favorites.splice(i,1); else favorites.unshift(f);
-  store.set("ydt_favs",favorites);
-  renderResult(); renderFavs();
+/* ===== 즐겨찾기 ===== */
+function favKey(f){return [f.line,f.station,f.to,f.label].join("|");}
+function curKey(){return [state.line,state.station,state.to,state.dir&&state.dir.label].join("|");}
+function isFav(){return favorites.some(f=>favKey(f)===curKey());}
+function toggleFav(){
+  const f={line:state.line,station:state.station,to:state.to,label:state.dir.label,p:state.dir.p};
+  const i=favorites.findIndex(x=>favKey(x)===favKey(f));
+  if(i>=0)favorites.splice(i,1);else favorites.unshift(f);
+  store.set("ydt_favs",favorites);renderResult();renderFavs();
 }
 function renderFavs(){
-  $("#fav-count").textContent = favorites.length? `${favorites.length}개` : "";
+  $("#fav-count").textContent=favorites.length?favorites.length+"개":"";
   const list=$("#fav-list");
-  if(!favorites.length){
-    list.innerHTML=`<div class="fav-empty">자주 갈아타는 환승을 저장해두면 여기서 한눈에 볼 수 있어요.</div>`;
-    return;
-  }
+  if(!favorites.length){list.innerHTML='<div class="fav-empty">자주 갈아타는 환승을 저장해두면 여기서 한눈에 볼 수 있어요.</div>';return;}
   list.innerHTML="";
   favorites.forEach(f=>{
-    const hex=LINES[f.to].hex, fhex=LINES[f.line].hex;
-    const row=document.createElement("div"); row.className="fav";
-    row.innerHTML=`
-      <span class="swatch" style="background:linear-gradient(${fhex},${hex})"></span>
-      <div class="ftxt">
-        <div class="froute">${LINES[f.line].name} ${f.station} → ${LINES[f.to].name}</div>
-        <div class="fmeta">${f.dir}</div>
-      </div>
-      <div class="fpos" style="color:${hex}">${f.car}-${f.door}</div>
-      <button class="del" title="삭제" aria-label="삭제">×</button>`;
+    const hex=LINES[f.to].hex,fhex=LINES[f.line].hex;
+    const row=document.createElement("div");row.className="fav";
+    row.innerHTML='<span class="swatch" style="background:linear-gradient('+fhex+','+hex+')"></span>'+
+      '<div class="ftxt"><div class="froute">'+LINES[f.line].name+' '+f.station+' → '+LINES[f.to].name+'</div>'+
+      '<div class="fmeta">'+f.label+'</div></div>'+
+      '<div class="fpos" style="color:'+hex+'">'+posStr(f.p)+'</div>'+
+      '<button class="del" title="삭제" aria-label="삭제">×</button>';
     row.querySelector(".ftxt").onclick=()=>{
-      state.line=f.line; state.dir=f.dir; state.station=f.station; state.to=f.to;
-      renderAll(); window.scrollTo({top:0,behavior:"smooth"});
+      state.line=f.line;state.station=f.station;state.to=f.to;
+      state.dir={label:f.label,p:f.p};
+      renderAll();window.scrollTo({top:0,behavior:"smooth"});
     };
-    row.querySelector(".del").onclick=(e)=>{ e.stopPropagation(); toggleFav(f); };
+    row.querySelector(".del").onclick=e=>{e.stopPropagation();
+      const i=favorites.findIndex(x=>favKey(x)===favKey(f));if(i>=0)favorites.splice(i,1);
+      store.set("ydt_favs",favorites);renderFavs();renderResult();};
     list.appendChild(row);
   });
 }
 
-renderAll();
-renderFavs();
+renderAll();renderFavs();
 </script>
 </body>
 </html>
